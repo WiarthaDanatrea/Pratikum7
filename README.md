@@ -19,8 +19,8 @@ praktikum7/
 │   ├── 02-koneksi-berhasil.png    # Screenshot uji koneksi PDO berhasil (koneksi.php)
 │   ├── 03-web-katalog.png         # Screenshot halaman utama website Executor Computer (index.php)
 │   ├── 04-web-pencarian.png       # Screenshot fitur pencarian produk (Prepared Statement)
-│   ├── 05-web-tambah-produk.png   # Screenshot form tambah produk (tambah.php)
-│   ├── 06-web-sukses-insert.png   # Screenshot produk baru berhasil tersimpan ke web & SQLyog
+│   ├── 05-web-sukses-insert.png   # Screenshot produk baru berhasil tersimpan ke web & SQLyog
+│   ├── 06-web-tambah-produk.png   # Screenshot form tambah produk (tambah.php)
 │   ├── 07-kuis-bagian1.png        # Screenshot jawaban kuis web (Soal 1–5)
 │   ├── 08-kuis-bagian2.png        # Screenshot jawaban kuis web (Soal 6–10)
 │   └── 09-kuis-skor-akhir.png     # Screenshot skor akhir 10/10 kuis web
@@ -187,12 +187,12 @@ Pencarian produk berjalan menggunakan *Prepared Statement* (`LIKE :kata`) sehing
 ### 3.5. Form Tambah Produk (`tambah.php`)
 Form input produk baru dengan validasi sisi server di PHP.
 
-[screenshots/05-web-tambah-produk.png]
+[screenshots/06-web-tambah-produk.png]
 
 ### 3.6. Produk Baru Berhasil Tersimpan ke Database (PRG)
 Setelah klik simpan, data tersimpan permanen di tabel `produk` pada SQLyog dan halaman melakukan redirect PRG (`index.php?sukses=1`).
 
-[screenshots/06-web-sukses-insert.png]
+[screenshots/05-web-sukses-insert.png]
 
 ---
 
