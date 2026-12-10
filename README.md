@@ -141,7 +141,16 @@ function rupiah(float|string $angka): string
 1. Membuat file `style.css` untuk mengatur tata letak kartu statistik, tabel produk, badge stok, dan form.
 2. Membuat file `index.php` di dalam folder `praktikum7/` untuk:
    - Memanggil `koneksi.php` dan `includes/helper.php` dengan `require_once`.
-   - Mengambil seluruh data produk menggunakan `$pdo->query()->fetchAll()`, serta `$pdo->prepare()` + `execute()` saat kata kunci pencarian `$_GET["cari"]` diisi. - Menghitung total jenis produk, total unit stok, dan produk stok habis menggunakan `fetchColumn()`. - Menampilkan data ke dalam tabel HTML dengan perulangan `foreach` dan membungkus setiap nilai teks menggunakan `e()`. 3. Mengakses `http://localhost/praktikum7/` di browser serta menguji fitur pencarian dengan kata kunci seperti `ASUS` atau `RTX`.  ---  ### Langkah 6: Membuat Form Tambah Produk + Prepared Statement + PRG (Point 5) 1. Membuat file `tambah.php` di dalam folder `praktikum7/` dengan pola **ambil -> validasi -> proses (`INSERT`)**: - Mengambil dan membersihkan input `$_POST` menggunakan `trim()`.
+   - Mengambil seluruh data produk menggunakan `$pdo->query()->fetchAll()`, serta `$pdo->prepare()` + `execute()` saat kata kunci pencarian `$_GET["cari"]` diisi.
+   - Menghitung total jenis produk, total unit stok, dan produk stok habis menggunakan `fetchColumn()`.
+   - Menampilkan data ke dalam tabel HTML dengan perulangan `foreach` dan membungkus setiap nilai teks menggunakan `e()`.
+3. Mengakses `http://localhost/praktikum7/` di browser serta menguji fitur pencarian dengan kata kunci seperti `ASUS` atau `RTX`.
+
+---
+
+### Langkah 6: Membuat Form Tambah Produk + Prepared Statement + PRG (Point 5)
+1. Membuat file `tambah.php` di dalam folder `praktikum7/` dengan pola **ambil -> validasi -> proses (`INSERT`)**:
+   - Mengambil dan membersihkan input `$_POST` menggunakan `trim()`.
    - Memvalidasi setiap field (`kode_produk`, `nama_produk`, `kategori`, `merek`, `harga`, `stok`).
    - Menyimpan data ke MySQL menggunakan `$pdo->prepare("INSERT INTO produk ... VALUES (:kode_produk, ...)")` dan `$st->execute([...])`.
    - Menerapkan pola **PRG (Post-Redirect-Get)** (`header("Location: index.php?sukses=1"); exit;`) agar refresh halaman (`F5`) tidak menyebabkan duplikasi data.
@@ -167,32 +176,32 @@ function rupiah(float|string $angka): string
 ### 3.1. Database & Tabel `produk` di SQLyog
 Database `executor_computer` berhasil dibuat di SQLyog dan terisi 7 data produk awal toko komputer.
 
-[screenshots/01-sqlyog-database.png]
+![Tampilan Database executor_computer di SQLyog](screenshots/01-sqlyog-database.png)
 
 ### 3.2. Uji Koneksi PHP–MySQL dengan PDO (`koneksi.php`)
 Koneksi dari PHP ke database `executor_computer` berhasil terhubung melalui `http://localhost/praktikum7/koneksi.php`.
 
-[screenshots/02-koneksi-berhasil.png]
+![Hasil Koneksi PDO Berhasil](screenshots/02-koneksi-berhasil.png)
 
 ### 3.3. Halaman Utama Website Executor Computer (`index.php`)
 Website berhasil menampilkan seluruh data produk dari database beserta ringkasan statistik stok.
 
-[screenshots/03-web-katalog.png]
+![Halaman Utama Katalog Executor Computer](screenshots/03-web-katalog.png)
 
 ### 3.4. Fitur Pencarian Produk (`index.php?cari=...`)
 Pencarian produk berjalan menggunakan *Prepared Statement* (`LIKE :kata`) sehingga aman dari celah SQL Injection.
 
-[screenshots/04-web-pencarian.png]
+![Hasil Pencarian Produk Executor Computer](screenshots/04-web-pencarian.png)
 
 ### 3.5. Form Tambah Produk (`tambah.php`)
 Form input produk baru dengan validasi sisi server di PHP.
 
-[screenshots/06-web-tambah-produk.png]
+![Form Tambah Produk Executor Computer](screenshots/06-web-tambah-produk.png)
 
 ### 3.6. Produk Baru Berhasil Tersimpan ke Database (PRG)
 Setelah klik simpan, data tersimpan permanen di tabel `produk` pada SQLyog dan halaman melakukan redirect PRG (`index.php?sukses=1`).
 
-[screenshots/05-web-sukses-insert.png]
+![Produk Baru Berhasil Ditambahkan](screenshots/05-web-sukses-insert.png)
 
 ---
 
@@ -201,10 +210,10 @@ Setelah klik simpan, data tersimpan permanen di tabel `produk` pada SQLyog dan h
 Kuis **Pertemuan 7: Database MySQL dan PDO** (Bagian 14) telah diselesaikan seluruhnya dengan skor **10 dari 10**.
 
 ### 4.1. Jawaban Kuis Soal 1–5
-[screenshots/07-kuis-bagian1.png]
+![Screenshot Jawaban Kuis Soal 1-5](screenshots/07-kuis-bagian1.png)
 
 ### 4.2. Jawaban Kuis Soal 6–10
-[screenshots/08-kuis-bagian2.png]
+![Screenshot Jawaban Kuis Soal 6-10](screenshots/08-kuis-bagian2.png)
 
 ### 4.3. Skor Akhir Kuis (`10 dari 10`)
-[screenshots/09-kuis-skor-akhir.png]
+![Screenshot Skor Akhir Kuis Web](screenshots/09-kuis-skor-akhir.png)
